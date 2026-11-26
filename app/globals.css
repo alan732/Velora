@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────
+   VELORA — Design Tokens
+   ───────────────────────────────────────────────────────── */
+:root {
+  --bg-primary: #111210;
+  --bg-secondary: #1B1C19;
+  --accent: #C6AC83;
+  --accent-muted: #A8946A;
+  --text-primary: #F5F1E9;
+  --text-secondary: #A8A59D;
+  --border: #34352F;
+  --border-light: #2a2b26;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+
+  /* Brand colours */
+  --color-bg-primary: #111210;
+  --color-bg-secondary: #1B1C19;
+  --color-accent: #C6AC83;
+  --color-accent-muted: #A8946A;
+  --color-text-primary: #F5F1E9;
+  --color-text-secondary: #A8A59D;
+  --color-border: #34352F;
+  --color-border-light: #2a2b26;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #111210;
+  color: #F5F1E9;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Typography
+   ───────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #F5F1E9;
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: #A8A59D;
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Selection
+   ───────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(198, 172, 131, 0.25);
+  color: #F5F1E9;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Scrollbar
+   ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111210;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #34352F;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6AC83;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Utilities
+   ───────────────────────────────────────────────────────── */
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+.text-accent {
+  color: #C6AC83;
+}
+
+.bg-accent {
+  background-color: #C6AC83;
+}
+
+.border-brand {
+  border-color: #34352F;
+}
+
+/* Container */
+.container-brand {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 5vw, 5rem);
+  padding-right: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Focus styles (accessibility)
+   ───────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #C6AC83;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Reduced motion
+   ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   Image utility
+   ───────────────────────────────────────────────────────── */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Accordion
+   ───────────────────────────────────────────────────────── */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
